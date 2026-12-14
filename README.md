@@ -44,3 +44,5 @@ Managing several projects? [Compare Pro](https://jasonspark25.gumroad.com/l/pwtu
 ## Custom workflows · 客製化服務
 [BlueSum portfolio and sample deliverable](https://jasonsitou-ux.github.io/permanent-memory-free/services/) · Optional custom work from US$49. The free skill remains free.
 
+
+Need weekly reports or handoff notes in your own format? [Order one custom Codex skill on Fiverr · US$50](https://www.fiverr.com/jasonsitou/build-a-custom-openai-codex-skill-for-your-daily-workflow). Includes an editable SKILL.md, bilingual setup notes, two tests and one revision. Delivery in 5 days.
