@@ -1,0 +1,4 @@
+interface:
+  display_name: "Permanent Memory Free"
+  short_description: "Resume local projects from Markdown notes"
+  default_prompt: "Use $permanent-memory-free to resume my project from its local notes."
