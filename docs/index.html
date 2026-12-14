@@ -7,6 +7,11 @@ body{margin:0;background:#091829;color:#eefaff;font:17px/1.65 system-ui}main{mar
 <small>BLUESUM　 /　 CODEX SKILL　 /　 WINDOWS</small>
 <h1>開新對話，仲記唔記得<br>餐牌要印幾多份？</h1>
 <p>Permanent Memory Free 將你指定嘅決定同下一步寫入一份 Markdown 筆記。用下面兩句指令，試吓新對話可唔可以讀返。</p>
+<article id="demo"><b>免安裝示範 · 手機都可以試</b>
+<p>假設你改咗印量。揀一個數字，睇吓下次交接要保留啲咩。</p>
+<label>餐牌份數 <select style="font:inherit" id="qty"><option>12</option><option>24</option><option>48</option></select></label>
+<p><button id="show">模擬新對話</button></p><output id="answer" aria-live="polite"></output>
+<p>呢個係本頁模擬，冇連接 AI，亦唔會寫入檔案。<a href="https://github.com/jasonsitou-ux/permanent-memory-free/blob/main/docs/codex-memory-demo.md">去 Codex 做真正嘅免安裝測試 →</a></p></article><h2>安裝免費版</h2>
 <a class="cta" href="https://github.com/jasonsitou-ux/permanent-memory-free/releases/download/v1.0.0/AI-Permanent-Memory-Free-1.0.0.zip">免費下載 ZIP ↓</a>　<a href="https://github.com/jasonsitou-ux/permanent-memory-free">檢視原始碼</a>
 <p>需要 Windows 同 Codex。解壓後檢查並執行 Install.cmd，重開 Codex，喺可寫工作區建立空白 Notes 資料夾。</p>
 <section><article><b>01　第一個對話</b><p>用 $permanent-memory-free 喺 ./Notes 記低，決定印 12 份餐牌，下一步核對價錢。</p><button>複製儲存指令</button></article>
@@ -17,4 +22,4 @@ body{margin:0;background:#091829;color:#eefaff;font:17px/1.65 system-ui}main{mar
 <p>Download the free ZIP above. Extract it, review and run Install.cmd, restart Codex and create a Notes folder. <a href="https://github.com/jasonsitou-ux/permanent-memory-free#try-two-chats">Try both prompts in English</a>.</p>
 <details><summary>Alternative install · Skills CLI</summary><p>如已安裝 Node.js 同 npx，可選用以下指令，揀 Codex。毋須再安裝 ZIP。CLI 可能收集匿名安裝統計。<a href="https://www.skills.sh/docs/faq">Skills FAQ</a></p><code>npx skills add jasonsitou-ux/permanent-memory-free</code></details>
 <footer>純文字筆記可能由模型服務處理，請勿輸入秘密。單人使用，請勿轉售。<br><a href="https://jasonspark25.gumroad.com/l/caidmp?utm_source=github_pages&utm_medium=guide&utm_campaign=first_users">Gumroad 免費版（金額填 0）</a> · <a href="https://jasonspark25.gumroad.com/l/pwtulk?utm_source=github_pages&utm_medium=guide&utm_campaign=first_users">多專案 Pro · US$9.90</a></footer>
-</main><script>for(const b of document.querySelectorAll('button')) b.onclick=async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製 ✓'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請手動複製'}}</script></html>
+</main><script>const qty=document.querySelector('#qty'),answer=document.querySelector('#answer');qty.onchange=()=>answer.textContent='';document.querySelector('#show').onclick=()=>answer.textContent='決定印 '+qty.value+' 份餐牌。下一步核對價錢。交期未知，筆記冇記錄。';for(const b of document.querySelectorAll('section button')) b.onclick=async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製 ✓'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請手動複製'}}</script></html>

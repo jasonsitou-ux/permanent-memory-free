@@ -4,6 +4,8 @@ Resume one project in a new chat using one readable Markdown file. Windows · En
 
 **[Download the free ZIP on Gumroad](https://jasonspark25.gumroad.com/l/caidmp?utm_source=github&utm_medium=readme&utm_campaign=first_users)** · Enter 0 to get it free. Or use **Code → Download ZIP** here to skip checkout.
 
+**[No-install demo / 免安裝雙對話試驗](docs/codex-memory-demo.md)** · [Try the interactive example / 手機試玩](https://jasonsitou-ux.github.io/permanent-memory-free/#demo)
+
 ## Try two chats
 
 1. Extract the whole ZIP. Review [Install.cmd](Install.cmd), run it and restart Codex. For manual installation see [START.md](START.md). Create an empty writable folder called Notes in your workspace.
@@ -31,7 +33,7 @@ Expect **12 menus** and **check prices**. Open Notes/Permanent-Memory-Free.md to
 
 應該讀到「12 份」同「核對價錢」。可直接打開 Markdown 筆記核對。
 
-[Report your result in Issues](../../issues) · 留言講「成功」或者卡喺安裝、儲存、讀取邊一步。請勿貼私人筆記、帳戶資料或完整路徑。
+[Report your result in Issues](https://github.com/jasonsitou-ux/permanent-memory-free/issues/new) · 留言講「成功」或者卡喺安裝、儲存、讀取邊一步。請勿貼私人筆記、帳戶資料或完整路徑。
 
 ## Scope and privacy
 
