@@ -20,7 +20,7 @@ article{background:#0d2038;border-radius:17px;padding:24px}article p{margin:6px 
 <section><div><small>01　/　SAMPLE</small><h2 class="zh">試下少咗交期會點</h2><h2 class="en">Test a missing deadline</h2>
 <p class="zh">示範輸入「決定印 12 份餐牌，店長負責核對價錢。有人提議星期五交，未落實。」</p>
 <p class="en">Sample input “Print 12 menus. The manager will check prices. Friday was suggested but never agreed.”</p>
-<a href="SKILL.md">SKILL.md ↗</a></div>
+<a href="https://github.com/jasonsitou-ux/permanent-memory-free/blob/main/docs/services/SKILL.md">SKILL.md ↗</a></div>
 <article><small>EXAMPLE OUTPUT</small><p class="zh">決定　印 12 份餐牌<br>下一步　核對價錢<br>負責人　店長<br>交期　未知，星期五只係建議</p><p class="en">Decision　Print 12 menus<br>Next action　Check prices<br>Owner　Manager<br>Deadline　Unknown. Friday is tentative.</p><b class="zh">最遲要幾時交？</b><b class="en">When is the final deadline?</b></article></section>
 <section><div><small>02　/　IN-HOUSE PROJECTS</small><h2>Permanent Memory</h2>
 <p class="zh">用一份 Markdown 筆記，跨對話保留決定同下一步。可睇原始碼，亦可以用虛構餐牌試一次。</p><p class="en">Resume a project across chats with a local Markdown note. Inspect the source or try a fictional example.</p>
@@ -39,4 +39,5 @@ const root=document.documentElement,btn=document.getElementById('lang'),ask=docu
 function render(en){root.lang=en?'en':'zh-Hant';btn.textContent=en?'繁體中文':'English';ask.href=base+'&body='+encodeURIComponent(en?'Public inquiry. Fictional examples only.\nTask:\nSample input:\nDesired output:\nLanguage:':'公開查詢，只用虛構例子。\n工作內容：\n示例輸入：\n期望輸出：\n語言：')}
 btn.onclick=()=>render(root.lang!=='en');render(location.search.includes('lang=en')||!navigator.language.startsWith('zh'))
 </script></html>
+
 
