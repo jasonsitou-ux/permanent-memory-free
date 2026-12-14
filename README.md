@@ -40,3 +40,7 @@ Expect **12 menus** and **check prices**. Open Notes/Permanent-Memory-Free.md to
 Codex required. Obsidian optional. Save and resume on request. No background sync. Notes are plain text and may be processed by your AI provider. Use sample data, keep secrets out and back up notes. 單人授權，勿轉售或重新分發。請勿將私人筆記提交到公開倉庫。
 
 Managing several projects? [Compare Pro](https://jasonspark25.gumroad.com/l/pwtulk?utm_source=github&utm_medium=readme&utm_campaign=first_users) adds separate files, named comparisons and daily summaries after saves. Pro requires Node.js 18+.
+
+## Custom workflows · 客製化服務
+[BlueSum portfolio and sample deliverable](https://jasonsitou-ux.github.io/permanent-memory-free/services/) · Optional custom work from US$49. The free skill remains free.
+
