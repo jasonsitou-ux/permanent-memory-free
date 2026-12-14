@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permanent Memory Free | Codex 跨對話記憶教學 · BlueSum</title>
+<meta name="description" content="Free Windows Codex skill for project memory across chats. Try two prompts with one Markdown file. 用兩個對話測試專案記憶，免費直接下載。">
+<style>
+body{margin:0;background:#091829;color:#eefaff;font:17px/1.65 system-ui}main{margin:auto;max-width:940px;padding:5vw}a,small,b{color:#71ebd2}h1{font-size:clamp(32px,5vw,60px);line-height:1.2}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}article{background:#142b44;border-radius:18px;padding:24px;overflow-wrap:anywhere}button,.cta{font:inherit;display:inline-block;padding:10px 18px;border:0;border-radius:10px;background:#71ebd2;color:#091829;font-weight:bold;cursor:pointer;text-decoration:none}footer{border-top:1px solid #34516a;margin-top:32px;padding:20px 0;color:#bbcfde}code{overflow-wrap:anywhere}
+</style><main>
+<small>BLUESUM　 /　 CODEX SKILL　 /　 WINDOWS</small>
+<h1>開新對話，仲記唔記得<br>餐牌要印幾多份？</h1>
+<p>Permanent Memory Free 將你指定嘅決定同下一步寫入一份 Markdown 筆記。用下面兩句指令，試吓新對話可唔可以讀返。</p>
+<a class="cta" href="https://github.com/jasonsitou-ux/permanent-memory-free/releases/download/v1.0.0/AI-Permanent-Memory-Free-1.0.0.zip">免費下載 ZIP ↓</a>　<a href="https://github.com/jasonsitou-ux/permanent-memory-free">檢視原始碼</a>
+<p>需要 Windows 同 Codex。解壓後檢查並執行 Install.cmd，重開 Codex，喺可寫工作區建立空白 Notes 資料夾。</p>
+<section><article><b>01　第一個對話</b><p>用 $permanent-memory-free 喺 ./Notes 記低，決定印 12 份餐牌，下一步核對價錢。</p><button>複製儲存指令</button></article>
+<article><b>02　同一工作區開新對話</b><p>用 $permanent-memory-free 讀返 ./Notes，上次決定印幾多份？下一步做咩？</p><button>複製讀取指令</button></article></section>
+<p>預期答案係「12 份」同「核對價錢」。讀唔到？先睇 <code>Notes/Permanent-Memory-Free.md</code> 有冇寫入，再確認兩次用同一個資料夾。</p>
+<p><a href="https://github.com/jasonsitou-ux/permanent-memory-free/issues/new">回報試用結果</a> · 只需講成功或卡住嘅步驟，請勿貼私人筆記。</p>
+<h2>Keep project decisions across Codex chats</h2>
+<p>Download the free ZIP above. Extract it, review and run Install.cmd, restart Codex and create a Notes folder. <a href="https://github.com/jasonsitou-ux/permanent-memory-free#try-two-chats">Try both prompts in English</a>.</p>
+<details><summary>Alternative install · Skills CLI</summary><p>如已安裝 Node.js 同 npx，可選用以下指令，揀 Codex。毋須再安裝 ZIP。CLI 可能收集匿名安裝統計。<a href="https://www.skills.sh/docs/faq">Skills FAQ</a></p><code>npx skills add jasonsitou-ux/permanent-memory-free</code></details>
+<footer>純文字筆記可能由模型服務處理，請勿輸入秘密。單人使用，請勿轉售。<br><a href="https://jasonspark25.gumroad.com/l/caidmp?utm_source=github_pages&utm_medium=guide&utm_campaign=first_users">Gumroad 免費版（金額填 0）</a> · <a href="https://jasonspark25.gumroad.com/l/pwtulk?utm_source=github_pages&utm_medium=guide&utm_campaign=first_users">多專案 Pro · US$9.90</a></footer>
+</main><script>for(const b of document.querySelectorAll('button')) b.onclick=async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製 ✓'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請手動複製'}}</script></html>
