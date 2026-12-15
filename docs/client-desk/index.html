@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BlueSum Client Desk · Free Codex practice</title>
+<meta name="description" content="Three bilingual client-work exercises with editable examples and prompts for Codex. Check a quote, assess a change request and draft a conditional delivery update.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eff6ff;--dim:#aec0d3;--mint:#79efd2;--edge:#2c435b;--sky:#94c4ff;--panel:#101f33;--night:#081320}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#123444,transparent 42rem),var(--night);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif}
+main,header,footer{width:min(1040px,92%);margin:auto}
+header,footer,.row,.nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:24px 0;border-bottom:1px solid var(--edge)}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.6px;display:flex;gap:9px;align-items:center}
+.logo svg{width:30px;height:30px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input{background:#0b1828;border:1px solid #425a72;border-radius:10px;padding:10px 14px;min-height:44px}
+button:hover,select:hover,input:hover{border-color:var(--mint)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffdb93;outline-offset:4px}
+button{font-weight:650}
+button.small{font-size:14px;background:transparent;padding:7px 14px}
+.hero{padding:44px 0 32px}
+.eyebrow,.num{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:1.4px;color:var(--mint);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.047em;line-height:1.13;margin:10px 0 14px}
+h1 span{color:var(--mint)}
+:lang(zh-Hant) h1{letter-spacing:0;line-height:1.35}
+p{color:var(--dim)}
+.hero p{max-width:710px;font-size:17px}
+.nav{gap:10px;margin-bottom:16px}
+.nav button{text-align:left;flex:1;display:flex;align-items:center;gap:12px;line-height:1.4;padding:15px 18px;color:#c0d0e0;background:#102135}
+.nav button[aria-pressed=true]{border-color:var(--mint);box-shadow:inset 0 -3px var(--mint);color:var(--mint);background:#123436}
+.nav button[aria-pressed=false] .num{color:#9daec4}
+.board{background:var(--panel);border-radius:20px;border:1px solid var(--edge);overflow:hidden;box-shadow:0 18px 50px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+section,.prompt{padding:clamp(20px,3.5vw,36px);min-width:0}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.4;letter-spacing:-.02em;margin:8px 0 16px}
+h3{font-size:18px;line-height:1.4}
+.field{display:block;margin-top:15px}
+input[type=number],select{display:block;width:100%;margin-top:6px}
+.check{display:flex;gap:12px;align-items:center;cursor:pointer;margin-top:14px;padding:12px;border:1px solid var(--edge);border-radius:12px}
+input[type=checkbox]{accent-color:var(--mint);width:20px;min-width:20px;height:20px;margin:0}
+.price{margin:8px 0;padding-bottom:8px;border-bottom:1px dotted #495f78;font-variant-numeric:tabular-nums}
+.price strong{white-space:nowrap}
+.result{background:linear-gradient(140deg,#152e40,#112639);border-left:1px solid var(--edge)}
+.result b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.3;color:var(--mint);margin:12px 0;font-variant-numeric:tabular-nums}
+.result .label{color:var(--sky);font-weight:700;margin-top:20px;font-size:14px}
+.answer{border-left:3px solid var(--sky);padding-left:16px;margin-top:8px;white-space:pre-line}
+.prompt{border-top:1px solid var(--edge)}
+.primary{color:#062529;background:var(--mint);border:1px solid var(--mint);font-weight:750;white-space:nowrap}
+.primary:hover{background:#a3ffe5}
+#sample{font:inherit;color:#dbe8f7;white-space:pre-line;overflow-wrap:anywhere;padding:16px 18px;border-radius:12px;background:#091726;border:1px solid var(--edge);margin:14px 0 8px;user-select:all}
+#status{font-size:14px;min-height:24px}
+.extra{padding:24px 0;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.extra a{font-weight:700}
+a{color:var(--mint);text-underline-offset:4px}
+footer{padding:20px 0 36px;border-top:1px solid var(--edge);font-size:14px;color:var(--dim)}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid var(--edge)}.nav{gap:6px;align-items:stretch}.nav button{flex-direction:column;align-items:start;gap:5px;padding:11px;font-size:15px}.hero{padding:28px 0 24px}.hero p{font-size:16px}.extra,footer{flex-direction:column;align-items:start;gap:8px}.bar{flex-wrap:wrap}.primary{font-size:15px}header{padding:16px 0}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 10 16 3l14 7-14 7z" fill="#79efd2"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7" stroke="#79efd2" stroke-width="3" stroke-linejoin="round"/></svg>BlueSum</div><button id="language" class="small" type="button"></button></header>
+<main>
+<div class="hero"><div class="eyebrow" id="kicker"></div><h1 id="title"></h1><p id="sub"></p></div>
+<div class="nav" role="group" id="tabs"></div>
+<div class="board">
+<div class="grid"><section><div class="eyebrow" id="step"></div><h2 id="question"></h2><div id="controls"></div></section>
+<section class="result" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="preview"></div><b id="headline"></b><p id="why"></p><div class="label" id="replyLabel"></div><div class="answer" id="reply"></div></section></div>
+<div class="prompt"><div class="bar"><h3 id="promptTitle"></h3><button type="button" class="primary" id="copy"></button></div><div id="sample" tabindex="0"></div><p role="status" id="status"></p></div>
+</div>
+<div class="extra"><div><h3>BlueSum Client Update</h3><p id="extraText"></p></div><a href="https://jasonspark25.gumroad.com/l/amdzni?utm_source=github_pages&amp;utm_medium=demo&amp;utm_campaign=client_desk" id="free"></a></div>
+</main>
+<footer><a href="../" id="back"></a><div id="privacy"></div></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),set=(id,text)=>by(id).textContent=text;
+let zh=navigator.language.toLowerCase().startsWith('zh'),tab=0;
+const l=(en,cn)=>zh?cn:en;
+const state={rate:'10',quote:'1970',ja:true,graphic:true,approval:'pending'};
+const price=cents=>'HKD '+(cents/100).toLocaleString('en-US',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2});
+function render(){
+document.documentElement.lang=zh?'zh-Hant':'en';
+document.title=l('BlueSum Client Desk · Free Codex practice','BlueSum Client Desk · 免費 Codex 實習室');
+set('language',l('繁體中文','English'));by('language').lang=zh?'en':'zh-Hant';
+set('kicker',l('Client Desk   /   03 free exercises','Client Desk   /   三個免費練習'));
+by('title').innerHTML=l('Before you <span>hit send.</span>','回覆客戶前，<span>先核對。</span>');
+set('sub',l('Change a detail to see how it affects your reply. Copy any prompt into Codex to try it without installing a skill.','改動一個細節，看看回覆要怎樣調整。複製提示詞到 Codex 即可試用，毋須安裝 Skill。'));
+const names=[l('Check a quote','核對報價'),l('Review changes','核對加單'),l('Draft an update','進度回覆')];
+by('tabs').setAttribute('aria-label',l('Choose an exercise','選擇練習'));
+by('tabs').innerHTML=names.map((n,i)=>'<button type="button" aria-pressed="'+(tab===i)+'"><span class="num">0'+(i+1)+'</span>'+n+'</button>').join('');
+Array.from(by('tabs').children).forEach((btn,i)=>btn.onclick=()=>{tab=i;render();by('tabs').children[i].focus()});
+set('step',l('Try it','試試看')+'   /   0'+(tab+1));
+set('question',[l('Does the total match?','報價總額正確嗎？'),l('What did the client add?','客戶新增了甚麼？'),l('Can you promise Friday?','可以承諾星期五交付嗎？')][tab]);
+set('preview',l('Live example','即時範例'));set('replyLabel',l('Suggested reply','建議回覆'));set('promptTitle',l('Try this prompt in Codex','在 Codex 試用這段提示詞'));set('copy',l('Copy prompt','複製提示詞'));
+set('extraText',l('Draft client updates from your own project notes in Codex.','在 Codex 將自己的工作筆記整理成客戶進度回覆。'));
+set('free',l('Get the full free skill on Gumroad ↗','到 Gumroad 下載完整免費版 Skill ↗'));set('back',l('← Back to BlueSum','← 返回 BlueSum'));
+set('privacy',l('Fictional examples · Local calculations · No live AI on this page','虛構例子 · 本機運算 · 此頁沒有連線至 AI'));
+const choices=[['pending',l('Awaiting approval','等待確認')],['early',l('Approved by Wednesday','星期三或之前已批准')],['late',l('Approved on Thursday','星期四才批准')]];
+by('controls').innerHTML=[
+'<div class="row price">'+l('Layouts','版面設計')+'<strong>3 × HKD 480</strong></div><div class="row price">'+l('Illustrations','插圖')+'<strong>2 × HKD 320</strong></div><label class="field">'+l('Discount (%)','折扣百分比 (%)')+'<input id="rate" type="number" min="0" max="100" step="1" inputmode="numeric"></label><label class="field">'+l('Quoted total (HKD)','報價總額 (HKD)')+'<input id="quote" type="number" min="0" max="9999999" step="0.01" inputmode="decimal"></label>',
+'<p>'+l('The agreed scope is one English PDF only. Select the additional items the client wants.','原定只交付一份英文 PDF。勾選客戶要求新增的項目。')+'</p><label class="check"><input type="checkbox" id="ja">'+l('A Japanese edition','一份日文版')+'</label><label class="check"><input type="checkbox" id="graphic">'+l('A social media graphic','一張社交平台圖片')+'</label>',
+'<p>'+l('The cover is approved. Friday is the earliest possible delivery if the inside pages are approved by Wednesday.','封面已批准。若內頁在星期三或之前獲批，最快可於星期五交付。')+'</p><label class="field">'+l('Inside pages','內頁狀態')+'<select id="approval">'+choices.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>'][tab];
+by('controls').querySelectorAll('input,select').forEach(el=>{
+const key=el.type==='checkbox'?'checked':'value';el[key]=state[el.id];el.oninput=()=>{state[el.id]=el[key];update()};
+});
+update();
+}
+function update(){
+let head,why,reply,prompt;
+if(tab===0){
+const rate=Number(state.rate),q=Math.round(Number(state.quote)*100);
+if(!by('rate').validity.valid||!by('quote').validity.valid||state.rate===''||state.quote===''){
+head=l('Check both fields','請核對兩個欄位');why=l('Use a whole discount from 0 to 100 and a total between 0 and 9,999,999 with up to two decimal places.','折扣請填 0 至 100 的整數，總額請填 0 至 9,999,999，最多兩位小數。');reply='—';prompt='';
+}else{
+const total=2080*(100-rate),gap=q-total;
+head=gap===0?l('The total matches','總額相符'):l('Quote is '+price(Math.abs(gap))+(gap>0?' high':' low'),'報價'+(gap>0?'高出':'低了')+price(Math.abs(gap)));
+why=l('Subtotal HKD 2,080 less '+price(2080*rate)+' discount gives '+price(total)+'.','小計 HKD 2,080，扣除折扣 '+price(2080*rate)+'，應為 '+price(total)+'。');
+reply=gap===0?l('The discounted total comes to '+price(total)+', as quoted.','折扣後總額為 '+price(total)+'，與報價相符。'):l('After the '+rate+'% discount I get '+price(total)+'. Could you confirm what accounts for the '+price(Math.abs(gap))+' difference?','按 '+rate+'% 折扣計算，總額為 '+price(total)+'。請問相差的 '+price(Math.abs(gap))+' 是哪一項調整？');
+prompt=l('Check this quote. Three layouts at HKD 480 each and two illustrations at HKD 320 each. Apply a '+rate+'% discount to the subtotal. The quoted total is '+price(q)+'. Show the arithmetic, compare the totals and draft a polite reply in English. Do not assume any other fees.','請核對這份報價。版面設計 3 款，每款 HKD 480，插圖 2 張，每張 HKD 320。小計扣減 '+rate+'%，報價總額 '+price(q)+'。列出算式和差額，並用繁體中文草擬禮貌回覆。不要假設有其他費用。');
+}
+}else if(tab===1){
+const items=[state.ja&&l('a Japanese edition','一份日文版'),state.graphic&&l('a social media graphic','一張社交平台圖片')].filter(Boolean);
+const list=items.join(l(' and ','及'));
+head=[l('Original scope','維持原範圍'),l('One addition','新增一項'),l('Two additions','新增兩項')][items.length];
+why=items.length?l('Neither the price nor timing of any extra work has been agreed.','新增工作的費用及交期仍待確認。'):l('Only the English PDF is requested.','只需交付原定的英文 PDF。');
+reply=items.length?l('Our original brief covers one English PDF. Would you like a separate estimate and timeline for '+list+'?','原定範圍包括一份英文 PDF。需要我們為'+list+'另行估價及評估交期嗎？'):l('The requested English PDF matches our original brief.','所需的英文 PDF 符合原定安排。');
+prompt=l('The approved scope is one English PDF only. '+(items.length?'The client also requests '+list+'.':'The client still wants just that PDF.')+' Compare each item against the brief. Draft a short English reply without inventing charges or promising a date.','原定只交付一份英文 PDF。'+(items.length?'客戶另要求'+list+'。':'客戶只要求原定的 PDF。')+'請逐項核對範圍並草擬簡短繁體中文回覆，切勿自行加價或承諾交期。');
+}else{
+const i=['pending','early','late'].indexOf(state.approval);
+head=[l('Approval pending','仍待批准'),l('Condition met','已符合條件'),l('Recheck the date','需要重估交期')][i];
+why=[l('Only the cover is approved. Keep the deadline conditional.','只有封面獲批，必須保留時間條件。'),l('Friday is the earliest date, still subject to availability.','星期五是最早可能交付日，仍未確定。'),l('Thursday falls after the cutoff. No revised date has been supplied.','星期四已過截止時間，尚未提供新交期。')][i];
+reply=[l('Thanks for approving the cover. If you approve the inside pages by Wednesday, the earliest we can deliver is Friday. Could you confirm the inside pages?','感謝您確認封面。如內頁在星期三或之前獲批，最快可於星期五交付。請問內頁可以定稿嗎？'),l('Thanks for approving the cover and inside pages. Friday is the earliest possible delivery date.','感謝您確認封面及內頁。最快可於星期五交付。'),l('Thanks for approving the inside pages on Thursday. As approval came after Wednesday, the delivery date needs to be reassessed.','感謝您於星期四確認內頁。由於確認時間已過星期三，交期需重新評估。')][i];
+const choice=by('approval').selectedOptions[0].textContent;
+prompt=l('The cover is approved. Inside pages — '+choice+'. Friday is the earliest delivery if the inside pages are approved by Wednesday. Write a short client update in English. Keep all conditions and avoid inventing a revised date.','封面已批准。內頁狀態為「'+choice+'」。若星期三或之前批核內頁，最快星期五交付。請草擬簡短繁體中文客戶回覆，保留條件，切勿自行承諾或推算新交期。');
+}
+set('headline',head);set('why',why);set('reply',reply);set('sample',prompt);by('copy').disabled=!prompt;
+set('status',prompt?l('Sample only. Review before sending.','僅供練習，發送前請自行核對。'):'');
+}
+by('copy').onclick=async()=>{
+const text=by('sample').textContent;
+try{await navigator.clipboard.writeText(text);set('status',l('Copied. Paste into Codex to try it.','已複製。貼到 Codex 即可試用。'))}
+catch{const range=document.createRange();range.selectNodeContents(by('sample'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);set('status',l('Select and copy the prompt manually.','請選取並手動複製提示詞。'))}
+};
+by('language').onclick=()=>{zh=!zh;render()};
+render();
+</script>
+</body>
+</html>

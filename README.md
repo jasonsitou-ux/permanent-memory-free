@@ -6,6 +6,8 @@ Resume one project in a new chat using one readable Markdown file. Windows · En
 
 **[No-install demo / 免安裝雙對話試驗](docs/codex-memory-demo.md)** · [Try the interactive example / 手機試玩](https://jasonsitou-ux.github.io/permanent-memory-free/#demo)
 
+**[Practice client work in your browser · 接單練習](https://jasonsitou-ux.github.io/permanent-memory-free/client-desk/)** — Try three fictional cases on quote totals, extra work and conditional approvals. English and 繁體中文. No installation needed.
+
 ## Try two chats
 
 1. Extract the whole ZIP. Review [Install.cmd](Install.cmd), run it and restart Codex. For manual installation see [START.md](START.md). Create an empty writable folder called Notes in your workspace.
