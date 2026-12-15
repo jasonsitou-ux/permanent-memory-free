@@ -56,6 +56,11 @@ input[type=checkbox]{accent-color:var(--mint);width:20px;min-width:20px;height:2
 #status{font-size:14px;min-height:24px}
 .extra{padding:24px 0;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .extra a{font-weight:700}
+.extra + .extra{border-top:1px solid var(--edge)}
+.extra p{max-width:650px}
+.extra a{flex-shrink:0;max-width:100%}
+@media(max-width:950px){.extra{flex-direction:column;align-items:start;gap:8px}}
+.guide{margin-top:22px}
 a{color:var(--mint);text-underline-offset:4px}
 footer{padding:20px 0 36px;border-top:1px solid var(--edge);font-size:14px;color:var(--dim)}
 @media(max-width:730px){.grid{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid var(--edge)}.nav{gap:6px;align-items:stretch}.nav button{flex-direction:column;align-items:start;gap:5px;padding:11px;font-size:15px}.hero{padding:28px 0 24px}.hero p{font-size:16px}.extra,footer{flex-direction:column;align-items:start;gap:8px}.bar{flex-wrap:wrap}.primary{font-size:15px}header{padding:16px 0}}
@@ -71,7 +76,9 @@ footer{padding:20px 0 36px;border-top:1px solid var(--edge);font-size:14px;color
 <section class="result" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="preview"></div><b id="headline"></b><p id="why"></p><div class="label" id="replyLabel"></div><div class="answer" id="reply"></div></section></div>
 <div class="prompt"><div class="bar"><h3 id="promptTitle"></h3><button type="button" class="primary" id="copy"></button></div><div id="sample" tabindex="0"></div><p role="status" id="status"></p></div>
 </div>
+<p class="guide"><a id="guide" href="design-replies.html">Three client replies for designers · 設計接單中英回覆</a></p>
 <div class="extra"><div><h3>BlueSum Client Update</h3><p id="extraText"></p></div><a href="https://jasonspark25.gumroad.com/l/amdzni?utm_source=github_pages&amp;utm_medium=demo&amp;utm_campaign=client_desk" id="free"></a></div>
+<div class="extra"><div><h3>BlueSum Client Desk</h3><p id="deskText"></p></div><a href="https://jasonspark25.gumroad.com/l/izwpg?utm_source=github_pages&amp;utm_medium=demo&amp;utm_campaign=desk_practice" id="desk"></a></div>
 </main>
 <footer><a href="../" id="back"></a><div id="privacy"></div></footer>
 <script>
@@ -95,8 +102,11 @@ Array.from(by('tabs').children).forEach((btn,i)=>btn.onclick=()=>{tab=i;render()
 set('step',l('Try it','試試看')+'   /   0'+(tab+1));
 set('question',[l('Does the total match?','報價總額正確嗎？'),l('What did the client add?','客戶新增了甚麼？'),l('Can you promise Friday?','可以承諾星期五交付嗎？')][tab]);
 set('preview',l('Live example','即時範例'));set('replyLabel',l('Suggested reply','建議回覆'));set('promptTitle',l('Try this prompt in Codex','在 Codex 試用這段提示詞'));set('copy',l('Copy prompt','複製提示詞'));
-set('extraText',l('Draft client updates from your own project notes in Codex.','在 Codex 將自己的工作筆記整理成客戶進度回覆。'));
-set('free',l('Get the full free skill on Gumroad ↗','到 Gumroad 下載完整免費版 Skill ↗'));set('back',l('← Back to BlueSum','← 返回 BlueSum'));
+set('guide',l('Copy three client replies for designers in English and Traditional Chinese →','設計接單常用回覆，三個中英範例可直接複製 →'));
+set('extraText',l('Draft updates from project notes in Codex. Enter 0 on Gumroad to get the skill free.','用 Codex 將工作筆記整理成客戶進度回覆。在 Gumroad 輸入 0 即可免費領取。'));
+set('free',l('Get the free skill ↗','免費領取進度回覆工具 ↗'));set('back',l('← Back to BlueSum','← 返回 BlueSum'));
+set('deskText',l('Includes Client Update, scope changes and quote checks in Codex, plus a standalone offline worksheet. The Codex quote checker needs Python 3.8+.','包括 Codex 進度回覆、加單及核價工具，另附可獨立使用的離線工作表。Codex 核價程式需 Python 3.8 或以上。'));
+set('desk',l('View the kit · US$9.90 once ↗','查看套裝 · 一次付 US$9.90 ↗'));
 set('privacy',l('Fictional examples · Local calculations · No live AI on this page','虛構例子 · 本機運算 · 此頁沒有連線至 AI'));
 const choices=[['pending',l('Awaiting approval','等待確認')],['early',l('Approved by Wednesday','星期三或之前已批准')],['late',l('Approved on Thursday','星期四才批准')]];
 by('controls').innerHTML=[

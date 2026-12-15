@@ -8,6 +8,8 @@ Resume one project in a new chat using one readable Markdown file. Windows · En
 
 **[Practice client work in your browser · 接單練習](https://jasonsitou-ux.github.io/permanent-memory-free/client-desk/)** — Try three fictional cases on quote totals, extra work and conditional approvals. English and 繁體中文. No installation needed.
 
+[Three client replies for designers · 設計接單常用中英回覆](https://jasonsitou-ux.github.io/permanent-memory-free/client-desk/design-replies.html) · Copy a reply for extra sizes, a second language or a late print approval. No sign-up.
+
 ## Try two chats
 
 1. Extract the whole ZIP. Review [Install.cmd](Install.cmd), run it and restart Codex. For manual installation see [START.md](START.md). Create an empty writable folder called Notes in your workspace.
