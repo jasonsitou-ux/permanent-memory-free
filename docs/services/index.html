@@ -9,14 +9,42 @@ img{width:100%;border-radius:18px}h1,h2{font-size:clamp(30px,4vw,49px);letter-sp
 .cta{display:inline-block;text-decoration:none;color:#041127;background:#76f6d5;padding:13px 21px;border-radius:10px;font-weight:700}
 article{background:#0d2038;border-radius:17px;padding:24px}article p{margin:6px 0 18px}summary{cursor:pointer;color:#76f6d5}details{padding:14px 0}html[lang=en] .zh,html[lang=zh-Hant] .en{display:none}footer{font-size:14px}
 @media(max-width:740px){header,section{grid-template-columns:1fr;gap:20px;padding:26px 0}header img{grid-row:1}nav{padding:16px 0}footer{flex-wrap:wrap}}
+#proof{align-items:start}#proof fieldset{margin:16px 0;padding:0;border:0;min-width:0}
+#proof label{display:block;border:1px solid #396074;padding:12px 14px;border-radius:12px;cursor:pointer;margin:8px 0}
+#proof label:has(:checked){background:#123547;border-color:#76f6d5}
+#proof input{accent-color:#76f6d5;margin-right:10px}
+#proof article{border-left:3px solid #76f6d5}#proof article p{margin-bottom:12px}
+#proof blockquote{margin:16px 0 0;padding-top:15px;border-top:1px solid #396074}
+@media(min-width:741px){header,section{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <nav><strong>BlueSum <small>/ Studio</small></strong><button id="lang">English</button></nav>
 <header><div><small>CODEX　 /　 EN + 繁中</small>
 <h1 class="zh">每次交接，都要重新解釋一次？</h1><h1 class="en">Turn recurring work into a Codex skill.</h1>
 <p class="zh">畀我一份虛構工作筆記同你想要嘅格式。我會將步驟寫成可重用嘅 Skill，等你下次直接整理交接、週報或檢查清單。</p>
 <p class="en">Send a fictional input and an example of your ideal output. I’ll turn your handoff, weekly report or checklist into a reusable workflow.</p>
-<a class="cta" href="#quote"><span class="zh">查詢訂製 · US$49 起</span><span class="en">Request a quote · From US$49</span></a></div>
+<a class="cta" href="#proof"><span class="zh">試做一份改稿交接單 ↓</span><span class="en">Try the design handoff ↓</span></a>　<a href="#quote"><span class="zh">查詢訂製</span><span class="en">Custom work</span></a></div>
 <img src="cover.png" alt="BlueSum Custom Codex Skills"></header>
+<section id="proof">
+<div><small>BLUESUM　 /　 PRINT DESIGN</small>
+<h2 class="zh">客戶揀咗第二版，可以送印未？</h2><h2 class="en">Is version 2 ready to print?</h2>
+<p class="zh">「正面用第二版，背面地圖先別印。」試吓改最後一句，睇交期同英文回覆點變。</p>
+<p class="en">“Use version 2 for the front. Hold the map on the back.” Change the last line and check the handoff.</p>
+<fieldset><legend><b class="zh">客戶補充</b><b class="en">Client's last line</b></legend>
+<label><input type="radio" name="deadline" value="0" checked><span class="zh">小林說週五可能趕得上。</span><span class="en">Lin thinks Friday might work.</span></label>
+<label><input type="radio" name="deadline" value="1"><span class="zh">刪除這句，沒有提供日期。</span><span class="en">Remove the line. No date given.</span></label>
+<label><input type="radio" name="deadline" value="2"><span class="zh">確定週五交正面電子稿。</span><span class="en">Front PDF confirmed for Friday.</span></label>
+</fieldset>
+<p class="zh">虛構範例，瀏覽器依選項顯示預寫結果，毋須登入或連接 AI。</p><p class="en">Fictional example with preset results. No sign-in or live AI.</p>
+</div>
+<article><small>HANDOFF　 /　 EN + 繁中</small>
+<p class="zh">已選定　正面第二版<br>暫停　背面地圖，待客戶確認</p><p class="en">Selected　Version 2 for the front<br>On hold　Map on the back</p>
+<div aria-live="polite" aria-atomic="true">
+<b id="dueZh" class="zh">交期　週五只是預估，尚未確認</b><b id="dueEn" class="en">Timing　Friday is tentative</b>
+<blockquote lang="en" id="response">We’ll use version 2 for the front and hold off on printing the map. Could you confirm whether the map needs any changes? Friday is still tentative.</blockquote>
+</div>
+<p><a href="#quote"><span class="zh">想套用團隊格式？查看訂製範圍 ↓</span><span class="en">Need your team's format? See the scope ↓</span></a></p>
+<a href="../client-desk/design-replies.html"><span class="zh">免費複製 3 組中英回覆 →</span><span class="en">Copy three bilingual examples →</span></a></article>
+</section>
 <section><div><small>01　/　SAMPLE</small><h2 class="zh">試下少咗交期會點</h2><h2 class="en">Test a missing deadline</h2>
 <p class="zh">示範輸入「決定印 12 份餐牌，店長負責核對價錢。有人提議星期五交，未落實。」</p>
 <p class="en">Sample input “Print 12 menus. The manager will check prices. Friday was suggested but never agreed.”</p>
@@ -27,15 +55,34 @@ article{background:#0d2038;border-radius:17px;padding:24px}article p{margin:6px 
 <a href="../#demo">Demo ↗</a>　<a href="https://github.com/jasonsitou-ux/permanent-memory-free">GitHub ↗</a></div>
 <div><h2>BlueSum · Android</h2><p class="zh">自家計算機 App，支援多幣換算同歷史搜尋。開發工作包括小數精度測試、真機升級驗證同 Google Play 發佈。</p><p class="en">Our calculator app includes currency conversion and history search. Work included decimal precision tests, on-device upgrades and publishing.</p>
 <a href="https://play.google.com/store/apps/details?id=com.flowcalc.app&gl=HK">Google Play ↗</a></div></section>
-<section id="quote"><div><small>03　/　STARTER</small><h2>US$49 <span class="zh">起</span><span class="en">and up</span></h2>
+<section id="quote"><div><small>03　/　STARTER</small><h2 class="zh">訂製 US$49 起 · Fiverr US$50</h2><h2 class="en">From US$49 · US$50 on Fiverr</h2>
 <p class="zh">一個文字工作流程、一份 SKILL.md、中英安裝指引、兩組驗收例子同一次範圍內修改。以一組正常輸入及一組缺資料輸入核對結果。</p><p class="en">One text workflow, a SKILL.md file, bilingual setup guide, two acceptance examples and one in-scope revision. Check a complete example and a missing field.</p>
 <p class="zh">需自備 Codex。另議 API 串接及部署。確認範圍、費用同交期後先開工。</p><p class="en">Bring your own Codex access. Integrations and hosting excluded. Confirm scope, cost and timing before work begins.</p></div>
 <article><h2 class="zh">講一件你成日重做嘅事</h2><h2 class="en">Describe one recurring task</h2><p class="zh">例如「每星期將會議筆記整理成待辦清單，冇寫負責人就標未知。」</p><p class="en">For example, turn meeting notes into a checklist each week. Flag missing owners.</p>
 <a class="cta" href="https://www.fiverr.com/jasonsitou/build-a-custom-openai-codex-skill-for-your-daily-workflow"><span class="zh">Fiverr 落單 · US$50 ↗</span><span class="en">Order on Fiverr · US$50 ↗</span></a><br>
 <a id="ask" class="cta" href="https://github.com/jasonsitou-ux/permanent-memory-free/issues/new?title=Custom%20skill%20enquiry"><span class="zh">公開查詢 · GitHub ↗</span><span class="en">Public inquiry · GitHub ↗</span></a>
 <p class="zh">查詢公開可見，只用虛構例子。請勿貼聯絡資料、客戶文件或密碼。提交查詢唔會扣款。</p><p class="en">Public forum. Only use fictional examples. Omit contact details, client files and secrets. No payment is taken.</p></article></section>
+<section><div><small>SELF-SERVICE　 /　 GUMROAD</small><h2 class="zh">已有 Codex，想自己試？</h2><h2 class="en">Already using Codex?</h2>
+<p class="zh">將筆記整理成中英文客戶進度回覆。金額輸入 0 即可免費取得。</p><p class="en">Draft a client update in English or Traditional Chinese. Enter 0 for the free download.</p>
+<a href="https://jasonspark25.gumroad.com/l/amdzni?utm_source=github_pages&amp;utm_medium=portfolio&amp;utm_campaign=print_update">Client Update · <span class="zh">免費</span><span class="en">Free</span> ↗</a></div>
+<div><h2 class="zh">要處理加單同報價？</h2><h2 class="en">Handling extra work and quotes?</h2>
+<p class="zh">連同進度回覆、範圍變更及核價三個 Skill，另附獨立離線報價表。Codex 核價程式需 Python 3.8 或以上。</p><p class="en">Includes Client Update, Scope Change, Quote Check and a standalone offline worksheet. The Codex quote checker requires Python 3.8+.</p>
+<a href="https://jasonspark25.gumroad.com/l/izwpg?utm_source=github_pages&amp;utm_medium=portfolio&amp;utm_campaign=print_scope">Client Desk · US$9.90 <span class="zh">一次付款</span><span class="en">once</span> ↗</a></div></section>
 <footer>BlueSum AI Tools　·　Independent studio<a href="../">Permanent Memory Free</a></footer>
 <script>
+const deadlines=[
+ ['週五只是預估，尚未確認','Friday is tentative','Friday is still tentative.'],
+ ['未提供','Not provided','What delivery date would you prefer for the front PDF?'],
+ ['僅正面電子稿確認週五交付','Friday confirmed for the front PDF only','We’ll deliver the front PDF on Friday.']
+];
+function updateProof(){
+ const [zh,en,line]=deadlines[document.querySelector('input[name="deadline"]:checked').value];
+ document.getElementById('dueZh').textContent='交期　'+zh;
+ document.getElementById('dueEn').textContent='Timing　'+en;
+ document.getElementById('response').textContent='We’ll use version 2 for the front and hold off on printing the map. Could you confirm whether the map needs any changes? '+line;
+}
+document.querySelectorAll('input[name="deadline"]').forEach(input=>input.onchange=updateProof);
+updateProof();
 const root=document.documentElement,btn=document.getElementById('lang'),ask=document.getElementById('ask'),base=ask.href;
 function render(en){root.lang=en?'en':'zh-Hant';btn.textContent=en?'繁體中文':'English';ask.href=base+'&body='+encodeURIComponent(en?'Public inquiry. Fictional examples only.\nTask:\nSample input:\nDesired output:\nLanguage:':'公開查詢，只用虛構例子。\n工作內容：\n示例輸入：\n期望輸出：\n語言：')}
 btn.onclick=()=>render(root.lang!=='en');render(location.search.includes('lang=en')||!navigator.language.startsWith('zh'))
